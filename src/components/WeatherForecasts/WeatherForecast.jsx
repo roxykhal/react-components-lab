@@ -1,15 +1,18 @@
 import './WeatherForecast.css'
+import WeatherIcon from './WeatherIcon.jsx';
+import WeatherData from './WeatherData.jsx';
 
-const WeatherForecast = ({day, img, imgAlt, conditions, time}) => {
+const WeatherForecast = ({day, conditions, time, img, imgAlt}) => {
     
-    return (
+return (
 <div className="weather">
-  <h2>{day}</h2>
-  <img src={img} alt={imgAlt} />
-  <p><span>{conditions} </span>current weather conditions</p>
-  <p><span>{time} </span>time of day</p>
+  
+  <WeatherData {...{day, conditions, time}} />
+  <WeatherIcon img={img} imgAlt={imgAlt} />
+  
+  
 </div>
-    )
+  )
 }
 
 export default WeatherForecast;
